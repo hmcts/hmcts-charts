@@ -40,6 +40,10 @@ nodejs:
           alias: CREDENTIALS_VAULT_URL
         - name: agent-hub-ai-gateway-apim-key
           alias: AI_GATEWAY_APIM_KEY
+  secrets:
+    SCENARIO_RUNNER_TOKEN:
+      secretRef: "{{ .Release.Name }}-scenario-runner-token"
+      key: token
   environment:
     NODE_OPTIONS: --max-old-space-size=768
     ENTRA_TENANT_ID: "{{ .Values.global.tenantId }}"
@@ -53,6 +57,38 @@ nodejs:
     FEEDBACK_STORAGE_ACCOUNT_URL: https://dtsseagenthub{{ .Values.global.environment }}.blob.core.windows.net
     FEEDBACK_SIGN_IN_ORIGINS: https://idam-web-public.aat.platform.hmcts.net,https://hmcts-access.aat.platform.hmcts.net
     DOC_RENDER_URL: https://doc-render.aat.platform.hmcts.net
+    SCENARIO_RUNNER_URL: http://{{ .Release.Name }}-scenario-runner
+
+# Runs the recipes of feedback scenarios in headless Chromium. Reached only by the hub, over the cluster network, with
+# the bearer token both read from the `<release>-scenario-runner-token` Kubernetes Secret, which the chart creates.
+# It loads pages that belong to other people, so it has no Azure identity: no vault mount, no workload identity, and
+# the namespace's default service account rather than the hub's.
+scenario-runner:
+  enabled: true
+  applicationPort: 3000
+  saEnabled: false
+  useWorkloadIdentity: false
+  image: hmctsprod.azurecr.io/dtsse/scenario-runner:latest
+  readinessPath: /health
+  livenessPath: /health
+  startupPath: /health
+  memoryRequests: 1Gi
+  memoryLimits: 1536Mi
+  cpuRequests: 250m
+  cpuLimits: "1"
+  devmemoryRequests: 1Gi
+  devmemoryLimits: 1536Mi
+  devcpuRequests: 250m
+  devcpuLimits: "1"
+  replicas: 2
+  autoscaling:
+    enabled: false
+  secrets:
+    SCENARIO_RUNNER_TOKEN:
+      secretRef: "{{ .Release.Name }}-scenario-runner-token"
+      key: token
+  environment:
+    SCENARIO_RUNNER_CONCURRENCY: "4"
 
 postgresql:
   enabled: false

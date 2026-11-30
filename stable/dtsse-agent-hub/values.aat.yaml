@@ -3,9 +3,16 @@ nodejs:
   image: https://hmcts.azurecr.io/hmcts/dtsse-agent-hub:latest
   ingressHost: 
   additionalIngressHosts: []
+  secrets:
+    SCENARIO_RUNNER_TOKEN:
+      disabled: true
   environment:
     AUTH_DISABLED: "true"
     VIRTUAL_AGENTS_ENABLED: "false"
     AGENT_HUB_VIEWER_HOST: ""
     FEEDBACK_ENABLED: "false"
     FEEDBACK_STORAGE_ACCOUNT_URL: ""
+    SCENARIO_RUNNER_URL: ""
+
+scenario-runner:
+  enabled: false

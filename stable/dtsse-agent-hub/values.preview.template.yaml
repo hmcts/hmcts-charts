@@ -12,6 +12,8 @@ nodejs:
         - name: agent-hub-entra-client-id
           alias: ENTRA_CLIENT_ID
   secrets:
+    SCENARIO_RUNNER_TOKEN:
+      disabled: true
     POSTGRES_HOST:
       secretRef: postgres
       key: HOST
@@ -31,6 +33,10 @@ nodejs:
     AGENT_HUB_VIEWER_HOST: ""
     FEEDBACK_ENABLED: "false"
     FEEDBACK_STORAGE_ACCOUNT_URL: ""
+    SCENARIO_RUNNER_URL: ""
+
+scenario-runner:
+  enabled: false
 
 postgresql:
   enabled: true
