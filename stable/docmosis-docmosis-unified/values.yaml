@@ -1,7 +1,12 @@
 base:
   language: java
-  # Pre-existing secret managed by Flux in the docmosis namespace; read only
+  # Pre-existing secret managed by Flux in the docmosis-unified namespace; read only
   envFromSecret: docmosis-secret
+  # The secret's DOCMOSIS_TEMPLATESDIR points at the environment's storage account, which needs the workload identity
+  # sidecar that only the Flux deployment has. Use the image's local folder instead (the pipeline copies templates in).
+  # Container env takes precedence over envFromSecret.
+  environment:
+    DOCMOSIS_TEMPLATESDIR: templates
   applicationPort: 8080
   image: 'hmctsprod.azurecr.io/docmosis/docmosis-unified:latest'
   ingressHost: docmosis-unified-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal
