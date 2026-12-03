@@ -3,10 +3,10 @@ appVersion: "1.0"
 description: A Helm chart for Role Assignment Service
 name: am-role-assignment-service
 home: https://github.com/hmcts/am-role-assignment-service
-version: 0.0.90
+version: 0.0.91
 maintainers:
   - name: Access Management Team
 dependencies:
   - name: java
-    version: 6.1.1
+    version: 6.1.2
     repository: 'oci://hmctsprod.azurecr.io/helm'
