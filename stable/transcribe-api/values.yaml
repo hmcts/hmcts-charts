@@ -66,6 +66,10 @@ azurite:
   enabled: false
   image: hmctsprod.azurecr.io/imported/azure-storage/azurite:3.33.0
 
+# Azure Speech for PR previews (templates/speech-stub.yaml): files/speech_stub.py on the API image.
+speechStub:
+  enabled: false
+
 # Off unless Flux says otherwise: it sets true on one cluster per environment
 # (aat-00 in AAT). It decides whether the worker below exists (Chart.yaml).
 global:

@@ -5,7 +5,7 @@ python:
   image: ${IMAGE_NAME}
   ingressHost: transcribe-api-pr-${CHANGE_ID}.preview.platform.hmcts.net
   # The namespace's workload identity and Key Vault are AAT's. A preview uses
-  # neither: every dependency below is its own or a mock.
+  # neither: every dependency below is its own or a stand-in.
   useWorkloadIdentity: false
   disableKeyVaults: true
   environment:
@@ -28,7 +28,9 @@ python:
     # Unused while the connection string is set; not a valid account name, so
     # nothing can reach a real account through it.
     AZURE_STORAGE_ACCOUNT_NAME: preview-azurite
-    SPEECH_BACKEND: mock
+    # The Speech stub in this release (templates/speech-stub.yaml). It takes any key, so this is not a secret.
+    AZURE_SPEECH_ENDPOINT: http://{{ .Release.Name }}-speech-stub:5100
+    AZURE_SPEECH_KEY: speech-stub
     RUN_WORKERS: 'true'
   # Throwaway in-cluster Postgres per PR.
   postgresql:
@@ -39,4 +41,7 @@ python:
       database: transcribe
 
 azurite:
+  enabled: true
+
+speechStub:
   enabled: true
