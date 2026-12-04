@@ -1,5 +1,5 @@
 java:
-  replicas: 1
+  replicas: 2
   applicationPort: 8080
   image: 'hmctsprod.azurecr.io/amp/try-it-now:latest'
   # Internal-only host. Consumers reach this engine through APIM, never directly, and the admin
