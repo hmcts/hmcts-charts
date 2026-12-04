@@ -1,13 +1,13 @@
 nodejs:
   applicationPort: 3344
-  replicas: 1
+  replicas: 2
   cpuLimits: 500m
   cpuRequests: 100m
   memoryRequests: 512Mi
   memoryLimits: 1024Mi
-  # Autoscaling must be off for `replicas: 1` to hold: an HPA owns the replica count, so
-  # with minReplicas 2 it would scale straight back up and the setting above would be
-  # silently ignored.
+  # Autoscaling is off so the fixed `replicas` above holds: an HPA would own the replica
+  # count and the setting above would be silently ignored. Sessions live in Redis, so
+  # any replica can serve a signed-in user.
   autoscaling:
     enabled: false
   image: 'hmctsprod.azurecr.io/amp/marketplace-web:latest'
