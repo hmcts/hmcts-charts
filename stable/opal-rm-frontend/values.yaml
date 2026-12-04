@@ -22,6 +22,8 @@ nodejs:
     OPAL_MAINTENANCE_SERVICE_API_URL: https://opal-maintenance-service-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal
     OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
     FRONTEND_HOSTNAME: https://opal-rm-frontend.{{ .Values.global.environment }}.apps.hmcts.net
+    DYNATRACE_ENABLED: false
+    DYNATRACE_SCRIPT_URL: ''
     SESSION_SECURE_ENABLED: true
     CSRF_SECURE_ENABLED: true
     FEATURES_HELMET_ENABLED: true
