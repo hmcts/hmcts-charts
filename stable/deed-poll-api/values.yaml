@@ -90,6 +90,7 @@ java:
     IDAM_API_ISSUER_URL: https://hmcts-access.{{ .Values.global.environment }}.platform.hmcts.net/o
     IDAM_API_URL: https://idam-api.{{ .Values.global.environment }}.platform.hmcts.net
     IDAM_API_AUDIENCES: deed-poll-admin,deed-poll-api
+    IDAM_CITIZEN_AUDIENCES: deed-poll-web
     IDAM_CLIENT_ID: deed-poll-api
     IDAM_CLIENT_REDIRECT_URI: http://deed-poll-api-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal/receiver
     IDAM_S2S_AUTH_URL: http://rpe-service-auth-provider-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal
