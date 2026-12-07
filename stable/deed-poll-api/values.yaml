@@ -173,14 +173,13 @@ java:
     # and the retention below — without either they read unprovisioned rather than failing at the drain.
     NOTIFY_TEMPLATE_FORMS_FOR_COMPLETION_ADULT: '{{ if eq .Values.global.environment `prod` }}7080be45-b529-4af6-ae2a-8fc031cd6b13{{ else }}91a89945-bfa6-4423-86f5-be6f1c782aa5{{ end }}'
     NOTIFY_TEMPLATE_FORMS_FOR_COMPLETION_MINOR: '{{ if eq .Values.global.environment `prod` }}fc04e32e-792d-4077-951e-262a42bab68d{{ else }}a2500c11-b282-48c3-a196-9f5700d13c91{{ end }}'
-    # Non-prod Gazette templates supplied by Steve and read back from Notify on 2026-10-09 (all version 1).
-    # Names, subject, body and exact placeholders match the agreed wording; download delivery still needs
-    # controlled acceptance testing. Prod renders placeholders until its own service's ids exist (see above).
+    # One Gazette template replaces the earlier adult, minor and mixed ones (four spreadsheet links and a password).
+    # The non-prod id is Steve's, created in the non-prod Notify service on 2026-12-05. Prod has its own Notify service
+    # and so its own id, still to be created: until then prod stays on the placeholder, which the code refuses as
+    # GAZETTE_UNAVAILABLE. Never point either at an old template: they lack the new placeholders.
     # Keep new previews/sends disabled until the rollout checks in docs/GAZETTE-RECOVERY.md are complete.
     GAZETTE_ENABLED: "false"
-    NOTIFY_TEMPLATE_GAZETTE_ADULT: '{{ if eq .Values.global.environment `prod` }}88e35725-fee6-4d5b-a7ca-6c52044b97c6{{ else }}1ab4503a-1c1b-4db1-b805-b188b1923e0b{{ end }}'
-    NOTIFY_TEMPLATE_GAZETTE_MINOR: '{{ if eq .Values.global.environment `prod` }}3987e7a7-21a4-43bc-9fc0-af3ea7406e04{{ else }}823518db-0064-4df8-8ddd-2f52bd52e997{{ end }}'
-    NOTIFY_TEMPLATE_GAZETTE_MIXED: '{{ if eq .Values.global.environment `prod` }}f2190a8a-88dc-4ce9-85be-02a992a15a90{{ else }}d956464f-8fe1-4eb2-9f02-4a309a14636e{{ end }}'
+    NOTIFY_TEMPLATE_GAZETTE: '{{ if eq .Values.global.environment `prod` }}DEED_POLL_PLACEHOLDER{{ else }}00596d55-0954-427d-ac95-d049166a1fab{{ end }}'
     # The Master emails (plans D3 and F1): one for each send from the referral queue, and the reminder, sent to a
     # Master rather than an applicant. Authored on the non-prod Notify service on 2026-11-02 and read back (wording:
     # docs/MASTER-EMAILS.md; drafts in admin's .business_context/notify-templates/). The sent template uses
