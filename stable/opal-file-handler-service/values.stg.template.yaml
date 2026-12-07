@@ -68,6 +68,8 @@ java:
           alias: SERVICEBUS_INTERFACE_FILE_PREPROCESS_MAINTENANCE_QUEUE_NAME
         - name: servicebus-banking-interfaces-preprocess-interface-file-fines-queue-name
           alias: SERVICEBUS_INTERFACE_FILE_PREPROCESS_FINES_QUEUE_NAME
+        - name: servicebus-vpfpo-acknowledgements-queue-name
+          alias: SERVICEBUS_VPFPO_ACKNOWLEDGEMENTS_QUEUE_NAME
   environment:
     OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
     TESTING_SUPPORT_ENDPOINTS_ENABLED: true

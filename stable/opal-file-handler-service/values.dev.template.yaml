@@ -82,6 +82,7 @@ java:
     SERVICEBUS_LOGGING_PDPL_PROTOCOL: amqps
     SERVICEBUS_INTERFACE_FILE_PREPROCESS_MAINTENANCE_QUEUE_NAME: "{{ .Release.Name}}-servicebus-banking-interfaces-preprocess-interface-file-maintenance"
     SERVICEBUS_INTERFACE_FILE_PREPROCESS_FINES_QUEUE_NAME: "{{ .Release.Name}}-servicebus-banking-interfaces-preprocess-interface-file-fines"
+    SERVICEBUS_VPFPO_ACKNOWLEDGEMENTS_QUEUE_NAME: "{{ .Release.Name}}-servicebus-vpfpo-acknowledgements-queue"
     SERVICEBUS_CREATE_DRAFT_ACCOUNT_QUEUE_NAME: "{{ .Release.Name}}-servicebus-create-draft-account-queue"
     SERVICEBUS_ANT_CSV_FILE_PROCESSOR_QUEUE_NAME: "{{ .Release.Name}}-servicebus-ant-csv-file-processor-queue"
     SERVICEBUS_PROTOCOL: amqps

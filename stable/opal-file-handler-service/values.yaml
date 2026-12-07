@@ -49,6 +49,8 @@ java:
           alias: SERVICEBUS_INTERFACE_FILE_PREPROCESS_FINES_QUEUE_NAME
         - name: servicebus-defendant-account-payment-card-request-queue-name
           alias: SERVICEBUS_DEFENDANT_ACCOUNT_PAYMENT_CARD_REQUEST_QUEUE_NAME
+        - name: servicebus-vpfpo-acknowledgements-queue-name
+          alias: SERVICEBUS_VPFPO_ACKNOWLEDGEMENTS_QUEUE_NAME
         - name: bais-sftp-bteckoh-report-username
           alias: BAIS_SFTP_BTECKOH_REPORT_USERNAME
         - name: bais-sftp-caps-report-username
