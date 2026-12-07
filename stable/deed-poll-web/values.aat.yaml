@@ -30,3 +30,6 @@ nodejs:
     # deployed environment as the reason the override exists. `SERVICE_FQDN` is the same value
     # `ingressHost` above uses, so the two cannot drift.
     WEB_PUBLIC_URL: https://
+    # Beside `ingressHost` for the same reason: IDAM accepts only a registered redirect, and the AAT
+    # staging host is registered in idam-access-config's `aat/services.yaml` overlay.
+    IDAM_REDIRECT_URI: https:///oauth2/callback

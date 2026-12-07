@@ -34,6 +34,10 @@ nodejs:
     # none that matters; revisit before this service carries any.
     DEED_POLL_API_URL: "http://deed-poll-api-aat.service.core-compute-aat.internal"
     S2S_URL: "http://rpe-service-auth-provider-aat.service.core-compute-aat.internal"
+    # AAT's IDAM, for the same reason: there is no preview IDAM. A PR host is registered by AAT's
+    # `allow-pr-redirects` for preview hosts, not by name in idam-access-config.
+    IDAM_ISSUER_URL: "https://hmcts-access.aat.platform.hmcts.net/o"
+    IDAM_REDIRECT_URI: https://${SERVICE_FQDN}/oauth2/callback
   # The vault list is re-declared here, without `redis-url`, and that is what makes the override above
   # take effect: `getPropertiesVolumeSecrets` writes every mounted secret to `process.env` under its
   # chart alias unconditionally on the mount-point path — its `omit` list is only consulted on the local
@@ -52,6 +56,8 @@ nodejs:
         # without it a preview pod has no `S2S_SECRET`, and `assertDeployedConfiguration` refuses to boot.
         - name: web-s2s-secret
           alias: S2S_SECRET
+        - name: web-idam-client-secret
+          alias: IDAM_CLIENT_SECRET
 
 # An ephemeral cache per preview environment: no persistence, no replica, no auth, and nothing in it
 # outlives the PR. This is also the answer to blocker 4 in `../deed-poll-admin/docs/PIPELINES.md` —
