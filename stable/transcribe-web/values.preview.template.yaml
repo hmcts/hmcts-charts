@@ -57,7 +57,10 @@ transcribe-api:
       # Not a valid account name, so the dictation code, which ignores the
       # connection string, cannot reach any real account.
       AZURE_STORAGE_ACCOUNT_NAME: preview-azurite
-      SPEECH_BACKEND: mock
+      # Azure Speech is the api chart's stub in this release (speechStub below). It takes any
+      # key, so this is not a secret.
+      AZURE_SPEECH_ENDPOINT: http://{{ .Release.Name }}-speech-stub:5100
+      AZURE_SPEECH_KEY: speech-stub
       RUN_WORKERS: 'true'
     postgresql:
       enabled: true
@@ -66,4 +69,6 @@ transcribe-api:
         password: transcribe
         database: transcribe
   azurite:
+    enabled: true
+  speechStub:
     enabled: true
