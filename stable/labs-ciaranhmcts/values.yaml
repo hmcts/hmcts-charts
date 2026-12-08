@@ -1,0 +1,6 @@
+java:
+  applicationPort: 8080
+  image: 'hmctssbox.azurecr.io/labs/ciaranhmcts:latest'
+  ingressHost: labs-ciaranhmcts-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal
+  aadIdentityName: labs
+  environment:
