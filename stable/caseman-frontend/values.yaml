@@ -1,0 +1,4 @@
+nodejs:
+  applicationPort: 3100
+  ingressHost: 'caseman-frontend.{{ .Values.global.environment }}.platform.hmcts.net'
+  image: 'hmctsprod.azurecr.io/caseman/frontend:latest'
