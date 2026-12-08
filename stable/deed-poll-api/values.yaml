@@ -175,11 +175,11 @@ java:
     NOTIFY_TEMPLATE_FORMS_FOR_COMPLETION_MINOR: '{{ if eq .Values.global.environment `prod` }}fc04e32e-792d-4077-951e-262a42bab68d{{ else }}a2500c11-b282-48c3-a196-9f5700d13c91{{ end }}'
     # One Gazette template replaces the earlier adult, minor and mixed ones (four spreadsheet links and a password).
     # The non-prod id is Steve's, created in the non-prod Notify service on 2026-12-05. Prod has its own Notify service
-    # and so its own id, still to be created: until then prod stays on the placeholder, which the code refuses as
-    # GAZETTE_UNAVAILABLE. Never point either at an old template: they lack the new placeholders.
+    # and so its own id, created 2026-12-08 as a copy of the non-prod one. Never point either at an old template: they
+    # lack the new placeholders. Sending stays off in prod until flux sets GAZETTE_ENABLED.
     # Keep new previews/sends disabled until the rollout checks in docs/GAZETTE-RECOVERY.md are complete.
     GAZETTE_ENABLED: "false"
-    NOTIFY_TEMPLATE_GAZETTE: '{{ if eq .Values.global.environment `prod` }}DEED_POLL_PLACEHOLDER{{ else }}00596d55-0954-427d-ac95-d049166a1fab{{ end }}'
+    NOTIFY_TEMPLATE_GAZETTE: '{{ if eq .Values.global.environment `prod` }}0d9e83bf-b128-43e7-a800-a7a18b42d3b4{{ else }}00596d55-0954-427d-ac95-d049166a1fab{{ end }}'
     # The Master emails (plans D3 and F1): one for each send from the referral queue, and the reminder, sent to a
     # Master rather than an applicant. Authored on the non-prod Notify service on 2026-11-02 and read back (wording:
     # docs/MASTER-EMAILS.md; drafts in admin's .business_context/notify-templates/). The sent template uses
