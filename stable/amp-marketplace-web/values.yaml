@@ -26,3 +26,6 @@ nodejs:
     # Both must be registered on the web-api-marketplace app registration exactly as written.
     ENTRA_REDIRECT_URI: https://amp-marketplace-web.{{ .Values.global.environment }}.platform.hmcts.net/auth/callback
     ENTRA_POST_LOGOUT_REDIRECT_URI: https://amp-marketplace-web.{{ .Values.global.environment }}.platform.hmcts.net/
+    # The admin decision form is still being built and has no backend behind it, so it is shown
+    # only where it is being worked on. Add an environment to the list to show it there.
+    FEATURE_RECORD_DECISION: '{{ if has .Values.global.environment (list `sandbox`) }}true{{ else }}false{{ end }}'
