@@ -1,0 +1,5 @@
+java:
+  image: https://hmcts.azurecr.io/hmcts/tec-backend:latest
+  ingressHost: 
+  environment:
+    TEC_CALLBACK_URL: https://

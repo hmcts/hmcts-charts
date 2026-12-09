@@ -1,0 +1,23 @@
+{{- if .Values.prmSnapshotIngressHost }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}-prm-snapshot
+  {{- if not .Values.global.disableTraefikTls }}
+  annotations:
+    traefik.ingress.kubernetes.io/router.tls: "true"
+  {{- end }}
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: {{ .Values.prmSnapshotIngressHost }}
+      http:
+        paths:
+          - path: /am/testing-support/prm/findAndUpdateCaseDefinitionChanges
+            pathType: Exact
+            backend:
+              service:
+                name: {{ index .Values "am-org-role-mapping-service" "java" "releaseNameOverride" }}
+                port:
+                  number: 80
+{{- end }}

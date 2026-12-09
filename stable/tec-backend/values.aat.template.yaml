@@ -1,0 +1,5 @@
+java:
+  image: ${IMAGE_NAME}
+  ingressHost: ${SERVICE_FQDN}
+  environment:
+    TEC_CALLBACK_URL: https://${SERVICE_FQDN}

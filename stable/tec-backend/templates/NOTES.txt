@@ -1,0 +1,2 @@
+TEC backend listens on port {{ .Values.java.applicationPort }}.
+Use /health/liveness to check the process and /health/readiness to check PostgreSQL connectivity.
