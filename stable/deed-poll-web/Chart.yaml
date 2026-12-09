@@ -3,7 +3,7 @@ appVersion: '1.0'
 name: deed-poll-web
 description: A Helm chart for deed-poll-web
 type: application
-version: 0.0.1
+version: 0.0.2
 annotations:
   team: deed-poll
 home: https://github.com/hmcts/deed-poll-web
@@ -15,10 +15,10 @@ home: https://github.com/hmcts/deed-poll-web
 # `postgresql` is removed rather than left `enabled: false`: this service has no database (`CLAUDE.md`
 # decision 1), so a per-PR database has nothing to put in it.
 dependencies:
-  # 3.3.1 carries chart-library 2.3.1, which provides the workload-identity pod label and service-account
+  # 3.3.2 carries chart-library 2.3.2, which provides the workload-identity pod label and service-account
   # selection used below. Both are required by the federated credential in cnp-flux-config.
   - name: nodejs
-    version: 3.3.1
+    version: 3.3.2
     repository: 'oci://hmctsprod.azurecr.io/helm'
   # Kept deliberately, and it is the only subchart that survives. Sessions live in Redis, so a preview
   # environment needs one of its own — AAT and prod read the Terraform-managed cache in
