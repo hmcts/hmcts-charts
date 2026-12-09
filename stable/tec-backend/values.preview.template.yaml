@@ -28,8 +28,6 @@ java:
           alias: TEC_SYSTEM_USER_PASSWORD
         - name: tec-backend-registration-review-key
           alias: TEC_REGISTRATION_REVIEW_KEY
-        - name: tec-backend-preview-registration-config
-          alias: registration-preview.yaml
   environment:
     TEC_DB_HOST: "{{ .Release.Name }}-postgresql"
     TEC_DB_PORT: "5432"
@@ -38,7 +36,6 @@ java:
     TEC_DB_OPTIONS: ""
     TEC_CALLBACK_URL: https://${SERVICE_FQDN}
     TEC_CDAM_URL: http://${SERVICE_NAME}-cdam
-    SPRING_CONFIG_ADDITIONAL_LOCATION: file:/mnt/secrets/tec/registration-preview.yaml
   secrets:
     TEC_DB_PASSWORD:
       secretRef: "{{ .Release.Name }}-postgresql"
