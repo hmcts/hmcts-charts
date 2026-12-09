@@ -58,6 +58,13 @@ java:
         # prod (deed-poll-infra docmosis.tf), and by hand in ithc.
         - name: docmosis-access-key
           alias: DOCMOSIS_ACCESS_KEY
+        # The GOV.UK Pay API key a citizen's fee is taken with (plan 20261208): the sandbox account's key in every
+        # non-prod environment (aat, which a preview reads too, demo and ithc). Created in GOV.UK Pay and written to each vault by Steve; no Terraform owns it. A vault without it
+        # fails this deploy, so it must be in deed-poll-aat, -demo and -ithc before this chart version deploys there.
+        # Prod's Flux restates this list and does not name it, so prod mounts no key and its gate stays fail-closed
+        # until a live key exists and prod's list adds it.
+        - name: govuk-pay-api-key
+          alias: GOVUK_PAY_API_KEY
   environment:
     ENVIRONMENT_NAME: "{{ .Values.global.environment }}"
     # The shared Docmosis Tornado service DOCX previews convert through (the base: /rs/convert is appended), the
@@ -79,14 +86,21 @@ java:
     # App's current maximum serial for this year and last; it is a separate change for Steve. Every other
     # environment keeps creation, for testing and seeding. Admin's matching setting controls the button and form.
     CASE_CREATION_ENABLED: '{{ if eq .Values.global.environment `prod` }}false{{ else }}true{{ end }}'
-    # The stand-in for GOV.UK Pay, which is not onboarded: AAT (which a Jenkins preview names too) only. Every other
-    # environment, prod above all, keeps the gate that refuses every citizen submit. DeploymentChartConformanceTest
-    # pins this expression and fails any other values file that sets the name.
-    CITIZEN_PAYMENT_STAND_IN: '{{ if eq .Values.global.environment `aat` }}true{{ else }}false{{ end }}'
+    # The test stand-in for the payment gate is off in every environment the chart deploys to (Steve, 2026-12-09). It
+    # beats a GOV.UK Pay key, and nothing in a deployed pod records a stand-in payment, so leaving it on would stop AAT
+    # and the previews from using the sandbox key. Every non-prod environment chooses GOV.UK Pay from the mounted key;
+    # prod, whose Flux list names no key, chooses the gate that refuses every citizen submit (PaymentGateChoice).
+    # DeploymentChartConformanceTest pins this value and fails any other values file that sets the name.
+    CITIZEN_PAYMENT_STAND_IN: "false"
     # This service's reference serials start at 50001 in each year, in every environment, above the Power App's
     # range (which starts at 00001), so a reference allocated here never duplicates a Power App case still to be
     # migrated. application.yaml defaults to the same value.
     REFERENCE_SERIAL_FLOOR: "50001"
+    # GOV.UK Pay (plan 20261208). One URL for sandbox and live: the mounted key above chooses the account. The return
+    # URL is deed-poll-web's payment return page, which GOV.UK Pay sends the citizen back to; prod renders it empty,
+    # so no prod payment can be started until prod's citizen host and live key are agreed.
+    GOVUK_PAY_URL: https://publicapi.payments.service.gov.uk
+    CITIZEN_PAYMENT_RETURN_URL: '{{ if eq .Values.global.environment `prod` }}{{ else }}https://deed-poll-web.{{ .Values.global.environment }}.platform.hmcts.net/payment/return{{ end }}'
     # Every non-prod environment follows these patterns, and the `.internal` hosts follow them in prod too. Prod
     # overrides the issuer and IDAM's API, which carry no environment segment there. The ForgeRock issuer that
     # password-grant tokens carry is named differently in each environment (`idam-aat2`, `idam-ithc`, `idam-prod2`),
