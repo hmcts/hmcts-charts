@@ -7,6 +7,7 @@ java:
     # timers would claim reminders and send email rows. AAT's own deployment runs them.
     REFERRAL_UNASSIGN_ENABLED: "false"
     MASTER_EMAILS_ENABLED: "false"
+    CITIZEN_CONFIRMATION_DRAIN_ENABLED: "false"
   # Don't modify below here
   image: ${IMAGE_NAME}
   ingressHost: ${SERVICE_FQDN}

@@ -79,6 +79,10 @@ java:
     # App's current maximum serial for this year and last; it is a separate change for Steve. Every other
     # environment keeps creation, for testing and seeding. Admin's matching setting controls the button and form.
     CASE_CREATION_ENABLED: '{{ if eq .Values.global.environment `prod` }}false{{ else }}true{{ end }}'
+    # The stand-in for GOV.UK Pay, which is not onboarded: AAT (which a Jenkins preview names too) only. Every other
+    # environment, prod above all, keeps the gate that refuses every citizen submit. DeploymentChartConformanceTest
+    # pins this expression and fails any other values file that sets the name.
+    CITIZEN_PAYMENT_STAND_IN: '{{ if eq .Values.global.environment `aat` }}true{{ else }}false{{ end }}'
     # This service's reference serials start at 50001 in each year, in every environment, above the Power App's
     # range (which starts at 00001), so a reference allocated here never duplicates a Power App case still to be
     # migrated. application.yaml defaults to the same value.
