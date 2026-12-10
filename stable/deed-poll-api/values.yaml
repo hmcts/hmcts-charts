@@ -100,7 +100,7 @@ java:
     # URL is deed-poll-web's payment return page, which GOV.UK Pay sends the citizen back to; prod renders it empty,
     # so no prod payment can be started until prod's citizen host and live key are agreed.
     GOVUK_PAY_URL: https://publicapi.payments.service.gov.uk
-    CITIZEN_PAYMENT_RETURN_URL: '{{ if eq .Values.global.environment `prod` }}{{ else }}https://deed-poll-web.{{ .Values.global.environment }}.platform.hmcts.net/payment/return{{ end }}'
+    CITIZEN_PAYMENT_RETURN_URL: '{{ if eq .Values.global.environment `prod` }}{{ else }}https://deed-poll-web.{{ .Values.global.environment }}.platform.hmcts.net/payment-return{{ end }}'
     # Every non-prod environment follows these patterns, and the `.internal` hosts follow them in prod too. Prod
     # overrides the issuer and IDAM's API, which carry no environment segment there. The ForgeRock issuer that
     # password-grant tokens carry is named differently in each environment (`idam-aat2`, `idam-ithc`, `idam-prod2`),
