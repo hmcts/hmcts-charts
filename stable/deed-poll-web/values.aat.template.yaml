@@ -24,12 +24,15 @@ nodejs:
   image: ${IMAGE_NAME}
   ingressHost: ${SERVICE_FQDN}
   environment:
-    # The absolute URL the card page sends the applicant back to. Unset, `paymentReturnUrl` derives the
-    # origin from `X-Forwarded-Host` (`trust proxy` is on), so a caller-supplied header would decide where
-    # a paying applicant returns to — see `src/payment/return-url.ts`, which documents setting this in a
-    # deployed environment as the reason the override exists. `SERVICE_FQDN` is the same value
+    # The service's public origin. It no longer builds the payment return URL, which is deed-poll-api's own
+    # configuration (plan 20261210-govuk-pay-cutover decision 4), but `assertDeployedConfiguration` still
+    # requires it as the record of where the service is served. `SERVICE_FQDN` is the same value
     # `ingressHost` above uses, so the two cannot drift.
     WEB_PUBLIC_URL: https://${SERVICE_FQDN}
+    # GOV.UK Pay's card pages, sandbox and live alike, for the CSP's `form-action` and the check
+    # `approvePaymentRedirect` makes on the api's `nextUrl` (plan 20261210-govuk-pay-cutover decision 10).
+    # Confirm against the first real `nextUrl` in AAT. Production sets nothing, so it refuses every redirect.
+    PAYMENT_REDIRECT_ORIGINS: https://card.payments.service.gov.uk
     # Beside `ingressHost` for the same reason: IDAM accepts only a registered redirect, and the AAT
     # staging host is registered in idam-access-config's `aat/services.yaml` overlay.
     IDAM_REDIRECT_URI: https://${SERVICE_FQDN}/oauth2/callback

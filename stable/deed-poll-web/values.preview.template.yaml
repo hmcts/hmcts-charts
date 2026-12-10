@@ -18,10 +18,12 @@ nodejs:
     # cannot be read from or written to a shared cache. `{{ .Release.Name }}` is `deed-poll-web-pr-<n>`,
     # which is what bitnami names its master service after.
     REDIS_URL: "redis://{{ .Release.Name }}-redis-master:6379"
-    # Set here for the same reason as in `values.aat.template.yaml`: without it the payment return origin comes
-    # from a caller-supplied `X-Forwarded-Host`. A PR hostname is known at deploy time after all —
-    # `SERVICE_FQDN` is what `ingressHost` above already uses.
+    # Set here for the same reason as in `values.aat.template.yaml`: `assertDeployedConfiguration` requires
+    # the public origin. `SERVICE_FQDN` is what `ingressHost` above already uses.
     WEB_PUBLIC_URL: https://${SERVICE_FQDN}
+    # The same GOV.UK Pay origin as AAT: a preview pod pays through AAT's api, and GOV.UK Pay's card pages
+    # are on one origin for sandbox and live alike.
+    PAYMENT_REDIRECT_ORIGINS: https://card.payments.service.gov.uk
     # AAT's api and AAT's S2S, not preview ones, and overridden here rather than inherited: `values.yaml`
     # resolves both from `global.environment`, which is `preview`, and neither
     # `deed-poll-api-preview.service.core-compute-preview.internal` nor
