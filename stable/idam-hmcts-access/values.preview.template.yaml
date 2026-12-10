@@ -7,6 +7,7 @@ nodejs:
   devApplicationInsightsInstrumentKeyName: DUMMY_APPLICATIONINSIGHTS_DUMMYKEY
   devApplicationInsightsInstrumentKey: '00000001-0001-0001-0001-000000000001'
   environment:
+    CSP_ADDITIONAL_FORM_ACTION_ORIGINS: 'http://localhost:*,https://localhost:*,*.com'
     PASSWORD_RESET_V2_ENABLED: true
     SSO_CALLBACK_BASE_URL: http://localhost:3100
     SSO_FUNCTIONAL_DISPLAY_NAME: Functional domain-routing test
