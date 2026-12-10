@@ -3,7 +3,7 @@ appVersion: '1.0'
 name: deed-poll-web
 description: A Helm chart for deed-poll-web
 type: application
-version: 0.0.2
+version: 0.0.3
 annotations:
   team: deed-poll
 home: https://github.com/hmcts/deed-poll-web
@@ -24,7 +24,11 @@ dependencies:
   # environment needs one of its own — AAT and prod read the Terraform-managed cache in
   # `hmcts/deed-poll-infra` instead, which is why this is `enabled: false` in values.yaml and switched on
   # only by values.preview.template.yaml.
+  #
+  # The OCI registry, as deed-poll-admin's chart names it, not https://charts.bitnami.com/bitnami. That index
+  # now points its entries at oci:// URLs, which Flux's chart build cannot follow from an HTTP repository: the
+  # ITHC HelmRelease failed with `unsupported protocol scheme "oci"` (2026-12-10) and no web pod was created.
   - name: redis
     version: 27.0.18
-    repository: https://charts.bitnami.com/bitnami
+    repository: 'oci://registry-1.docker.io/bitnamicharts'
     condition: redis.enabled
