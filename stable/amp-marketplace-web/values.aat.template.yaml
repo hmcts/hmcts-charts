@@ -1,10 +1,8 @@
 nodejs:
-  # The AAT stage of the Jenkins pipeline deploys here and runs the functional tests against it,
-  # signed in through real Entra. The chart turns sign in off in aat; these settings turn it on.
+  # Sign-in is on so the functional tests run through real Entra; the chart turns it off in aat.
   environment:
     ENTRA_ENABLED: 'true'
-    # This deployment's own address, not the aat one the chart derives. Both are registered on the
-    # web-api-marketplace app registration (hmcts/external-entra-id, tenants/stg).
+    # This deployment's own address, not the aat one the chart derives; both are registered in Entra.
     ENTRA_REDIRECT_URI: https://${SERVICE_FQDN}/auth/callback
     ENTRA_POST_LOGOUT_REDIRECT_URI: https://${SERVICE_FQDN}/
   keyVaults:
@@ -18,7 +16,6 @@ nodejs:
           alias: REDIS_KEY
         - name: marketplace-web-session-secret
           alias: SESSION_SECRET
-    # Entra sign-in credentials, managed and rotated by hmcts/external-entra-id
     kvspsextidaat:
       excludeEnvironmentSuffix: true
       secrets:

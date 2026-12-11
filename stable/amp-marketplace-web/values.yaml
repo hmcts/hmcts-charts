@@ -5,27 +5,19 @@ nodejs:
   cpuRequests: 100m
   memoryRequests: 512Mi
   memoryLimits: 1024Mi
-  # Autoscaling is off so the fixed `replicas` above holds: an HPA would own the replica
-  # count and the setting above would be silently ignored. Sessions live in Redis, so
-  # any replica can serve a signed-in user.
+  # Off so the fixed `replicas` holds, as an HPA would override it; sessions live in Redis.
   autoscaling:
     enabled: false
   image: 'hmctsprod.azurecr.io/amp/marketplace-web:latest'
   ingressHost: amp-marketplace-web.{{ .Values.global.environment }}.platform.hmcts.net
-  # AMP-1031: App Insights is stubbed for initial onboarding — there is no
-  # azurerm_application_insights resource for the amp product yet, and the
-  # amp-{env} vault holds only the marketplace-POSTGRES-* secrets. Add
-  # aadIdentityName + keyVaults here once a connection string exists in the vault
-  # AND the managed identity has Key Vault Secrets User on it.
+  # App Insights is off until the vault holds its connection string.
   environment:
     APPLICATIONINSIGHTS_ENABLED: 'false'
-    # In-cluster address of service-api-marketplace (release amp-marketplace, type java).
     API_URL: http://amp-marketplace-java
     # aat has no Entra credentials mounted, and the app refuses to start without them.
     ENTRA_ENABLED: '{{ if has .Values.global.environment (list `aat`) }}false{{ else }}true{{ end }}'
-    # Both must be registered on the web-api-marketplace app registration exactly as written.
+    # Both must match the app registration's redirect URIs exactly.
     ENTRA_REDIRECT_URI: https://amp-marketplace-web.{{ .Values.global.environment }}.platform.hmcts.net/auth/callback
     ENTRA_POST_LOGOUT_REDIRECT_URI: https://amp-marketplace-web.{{ .Values.global.environment }}.platform.hmcts.net/
-    # The admin decision form is still being built and has no backend behind it, so it is shown
-    # only where it is being worked on. Add an environment to the list to show it there.
-    FEATURE_RECORD_DECISION: '{{ if has .Values.global.environment (list `sandbox`) }}true{{ else }}false{{ end }}'
+    # Still being built, so shown only where it is worked on and the functional tests run.
+    FEATURE_RECORD_DECISION: '{{ if has .Values.global.environment (list `sandbox` `aat` `preview`) }}true{{ else }}false{{ end }}'
