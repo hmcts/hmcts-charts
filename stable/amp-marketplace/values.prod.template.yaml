@@ -15,8 +15,7 @@ java:
           alias: POSTGRES_PORT
         - name: marketplace-POSTGRES-DATABASE
           alias: POSTGRES_DATABASE
-        # A secret listed here that the vault does not hold stops the pod in Init rather than
-        # disabling the feature, so each is uncommented once it exists in the vault.
+        # A secret missing from the vault keeps the pod in Init, so uncomment each once it exists
         # - name: marketplace-NOTIFY-API-KEY
         #   alias: NOTIFY_API_KEY
         # - name: marketplace-ENTRA-ONBOARDING-CLIENT-ID
