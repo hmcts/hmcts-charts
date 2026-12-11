@@ -3,10 +3,10 @@ appVersion: "1.0"
 description: A Helm chart for Case Payments API App
 name: ia-case-payments-api
 home: https://github.com/hmcts/ia-case-payments-api
-version: 0.0.30
+version: 0.0.31
 maintainers:
   - name: Immigration & Asylum Team
 dependencies:
   - name: java
-    version: 6.1.1
+    version: 6.1.2
     repository: 'oci://hmctsprod.azurecr.io/helm'
