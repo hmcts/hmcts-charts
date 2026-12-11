@@ -1,0 +1,12 @@
+nodejs:
+  applicationPort: 8080
+  aadIdentityName: labs
+  ingressHost: labs-ciaranhmcts-nodejs.{{ .Values.global.environment }}.platform.hmcts.net
+  image: 'hmctssbox.azurecr.io/labs/ciaranhmcts-nodejs:latest'
+  #  Uncomment once the vault containing the app insights key has been set up
+  #  keyVaults:
+  #    labs:
+  #      secrets:
+  #        - AppInsightsInstrumentationKey
+  environment:
+    FAVOURITE_FRUIT: apple

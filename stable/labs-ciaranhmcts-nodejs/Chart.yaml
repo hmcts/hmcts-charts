@@ -1,0 +1,10 @@
+apiVersion: v2
+appVersion: '1.0'
+description: A Helm chart for labs-ciaranhmcts-nodejs App
+name: labs-ciaranhmcts-nodejs
+home: https://github.com/hmcts/labs-ciaranhmcts-nodejs
+version: 0.0.8
+dependencies:
+  - name: nodejs
+    version: 3.3.1
+    repository: 'oci://hmctssbox.azurecr.io/helm'
