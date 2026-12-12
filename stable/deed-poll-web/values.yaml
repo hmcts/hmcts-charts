@@ -67,6 +67,12 @@ nodejs:
     # API is an ordinary journey state the pages render as copy. Payment and submission simply fail until
     # the address exists.
     DEED_POLL_API_URL: http://deed-poll-api-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal
+    # GOV.UK Pay's card pages, sandbox and live alike, for the CSP's `form-action` and the check `approvePaymentRedirect`
+    # makes on the api's `nextUrl` (plan 20261210-govuk-pay-cutover decision 10). Here, not only in the Jenkins templates,
+    # because Flux deploys AAT, demo and ITHC from this file: without it every hand-over to the card page was refused
+    # there (demo's log, 2026-12-11). Empty in prod, which is unset to `payment-origins.ts` and refuses every redirect
+    # until a live key exists. The literals are in backticks for the same reason as deed-poll-api's chart.
+    PAYMENT_REDIRECT_ORIGINS: '{{ if eq .Values.global.environment `prod` }}{{ else }}https://card.payments.service.gov.uk{{ end }}'
     # `service-auth-provider-api`, on the same internal zone. http on purpose: that is the only scheme it
     # is served on in every CFT environment, which is why `readServiceAuthConfig` does not require https.
     S2S_URL: http://rpe-service-auth-provider-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal
