@@ -206,6 +206,11 @@ java:
     # backlog builds.
     NOTIFY_TEMPLATE_MASTER_REFERRAL_SENT: '{{ if eq .Values.global.environment `prod` }}2aa10ade-b082-48a4-946b-96a6039c563d{{ else }}65aefcb8-a6e1-463b-a520-87e686cb423f{{ end }}'
     NOTIFY_TEMPLATE_MASTER_REFERRAL_REMINDER: '{{ if eq .Values.global.environment `prod` }}af3c43a4-70b6-448a-87e9-6a98edf1afe1{{ else }}784396ee-1184-49d5-9910-b135ef289bda{{ end }}'
+    # The citizen's submit confirmation (docs/CITIZEN-SUBMIT.md). The non-prod id is Steve's, created in the non-prod
+    # Notify service on 2026-12-13 from the placeholder wording; it uses ((reference)) only, because `applicant_name`
+    # is the new name and is left out when a case has none. Prod has no template yet, so it stays on the placeholder:
+    # rows are written `Skipped`, nothing is sent and no backlog builds.
+    NOTIFY_TEMPLATE_CITIZEN_CONFIRMATION: '{{ if eq .Values.global.environment `prod` }}DEED_POLL_PLACEHOLDER{{ else }}2569180c-cceb-440f-b280-e0c9577683f9{{ end }}'
     # The admin app's public host, which the Master emails link My referrals under (`/judicial/referrals/mine`). The
     # same shape as deed-poll-admin's `ingressHost` (`deed-poll-admin.{env}.platform.hmcts.net`, and
     # `deed-poll-admin.platform.hmcts.net` in prod through cnp-flux-config). Start-up refuses a provisioned Master
