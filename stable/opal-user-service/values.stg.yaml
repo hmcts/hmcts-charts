@@ -3,7 +3,7 @@ java:
   image: https://hmcts.azurecr.io/hmcts/opal-user-service:latest
   ingressHost: 
   environment:
-    OPAL_FRONTEND_URL: https://opal-frontend-staging.staging.apps.hmcts.net
+    OPAL_FRONTEND_URL: https://opal-frontend-staging{{ include `opal.envSuffix` . }}.staging.apps.hmcts.net
     TESTING_SUPPORT_ENDPOINTS_ENABLED: true
     RELEASE_1A_ENABLED: true
     OPAL_COMMON_CONTENT_DIGEST_REQUEST_AUTO_GENERATE: true
@@ -12,7 +12,7 @@ java:
 user-role-mapping-refresh:
   image: https://hmcts.azurecr.io/hmcts/opal-user-service:latest
   environment:
-    OPAL_FRONTEND_URL: https://opal-frontend-staging.staging.apps.hmcts.net
+    OPAL_FRONTEND_URL: https://opal-frontend-staging{{ include `opal.envSuffix` . }}.staging.apps.hmcts.net
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     RELEASE_1A_ENABLED: true
     OPAL_COMMON_CONTENT_DIGEST_REQUEST_AUTO_GENERATE: true
