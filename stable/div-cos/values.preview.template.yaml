@@ -14,17 +14,6 @@ java:
     DATAEXTRACTION_STATUS_DA_EMAILTO: da_data_extraction@sharklasers.com
     DATAEXTRACTION_STATUS_AOS_EMAILTO: aos_data_extraction@sharklasers.com
     DATAEXTRACTION_STATUS_DN_EMAILTO: dn_data_extraction@sharklasers.com
-    DIV_SCHEDULER_DB_HOST: "{{ .Release.Name }}-postgresql"
-    DIV_SCHEDULER_DB_NAME: "{{ .Values.postgresql.postgresqlDatabase}}"
-    DIV_SCHEDULER_DB_USER_NAME: "{{ .Values.postgresql.postgresqlUsername}}"
-    DIV_SCHEDULER_DB_PASSWORD: "{{ .Values.postgresql.postgresqlPassword}}"
-    FLYWAY_URL: "jdbc:postgresql://{{ .Release.Name }}-postgresql:5432/{{ .Values.postgresql.postgresqlDatabase}}"
-    #Scheduler parameters
-    SCHEDULER_ENABLED: false
-    SCHEDULER_NFD_NOTIFIER_ENABLED: false
-    SCHEDULER_BULK_PRINT_AOS_JOB_ENABLED: true
-    SCHEDULER_MAKE_ELIGIBLE_CASES_AOS_OVERDUE_ENABLED: false
-    SCHEDULER_MAKE_ELIGIBLE_CASES_AOS_OVERDUE_CRON: "0 0/10 * ? * * *"#Runs every 10 minutes (if enabled)
   # Don't modify these properties
   image: ${IMAGE_NAME}
   ingressHost: ${SERVICE_FQDN}
