@@ -51,7 +51,7 @@ nodejs:
     AGENT_API_AUDIENCE: api://dtsse-agent-hub
     VIRTUAL_AGENTS_ENABLED: "true"
     AGENT_HUB_VIEWER_HOST: agent-hub-viewer.{{ .Values.global.environment }}.platform.hmcts.net
-    VIRTUAL_AGENT_PLUGINS: "pcs=PCS team workflows,dtsse=DTSSE docs,welsh=Welsh translations,cath=CaTH team workflows"
+    VIRTUAL_AGENT_PLUGINS: "pcs=PCS team workflows,dtsse=DTSSE docs,welsh=Welsh translations,cath=CaTH team workflows,transcribe=BenchNotes team workflows"
     ORCHESTRATOR_OIDS: ebed2d6c-e5b5-4fe8-970b-f8f501e33721
     FEEDBACK_ENABLED: "true"
     FEEDBACK_STORAGE_ACCOUNT_URL: https://dtsseagenthub{{ .Values.global.environment }}.blob.core.windows.net
