@@ -92,6 +92,12 @@ java:
     # prod, whose Flux list names no key, chooses the gate that refuses every citizen submit (PaymentGateChoice).
     # DeploymentChartConformanceTest pins this value and fails any other values file that sets the name.
     CITIZEN_PAYMENT_STAND_IN: "false"
+    # A citizen's uploads (plan 20261214-citizen-5a, decision 4, Steve 2026-12-14): 140 MB per draft, 210 MB per
+    # citizen, 2 GiB for every citizen together, outside DOCUMENT_STAGING_MAX_TOTAL_BYTES. They are read only while
+    # DOCUMENT_STAGING_ENABLED is true, which this chart never sets: switching it on is a later flux change.
+    DOCUMENT_STAGING_DRAFT_MAX_BYTES: "146800640"
+    DOCUMENT_STAGING_CITIZEN_MAX_BYTES: "220200960"
+    DOCUMENT_STAGING_DRAFT_MAX_TOTAL_BYTES: "2147483648"
     # This service's reference serials start at 50001 in each year, in every environment, above the Power App's
     # range (which starts at 00001), so a reference allocated here never duplicates a Power App case still to be
     # migrated. application.yaml defaults to the same value.
