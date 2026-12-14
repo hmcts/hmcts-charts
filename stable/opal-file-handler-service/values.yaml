@@ -2,7 +2,7 @@ java:
   enabled: true
   applicationPort: 4075
   image: 'hmctsprod.azurecr.io/opal/file-handler-service:latest'
-  ingressHost: opal-file-handler-service.{{ .Values.global.environment }}.platform.hmcts.net
+  ingressHost: 'opal-file-handler-service{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.platform.hmcts.net'
   aadIdentityName: opal
   keyVaults:
     opal:
@@ -82,7 +82,7 @@ java:
     TESTING_SUPPORT_ENDPOINTS_ENABLED: true
     LAUNCH_DARKLY_ENABLED: true
     OPAL_REDIS_ENABLED: true
-    OPAL_USER_SERVICE_API_URL: https://opal-user-service.{{ .Values.global.environment }}.platform.hmcts.net
+    OPAL_USER_SERVICE_API_URL: 'https://opal-user-service{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.platform.hmcts.net'
     FLYWAY_LOCATIONS: classpath:db/migration/ddl,classpath:db/migration/data/allEnvs
     SERVICEBUS_LOGGING_PDPL_PROTOCOL: amqps
   postgresql:
@@ -95,6 +95,7 @@ redis:
     repository: imported/bitnami/redis
   enabled: false
 global:
+  opalEnvSuffix: ""
   security:
     allowInsecureImages: true
 hmcts-redis:
@@ -164,7 +165,7 @@ bt-eckoh-report:
           alias: SERVICEBUS_INTERFACE_FILE_PREPROCESS_FINES_QUEUE_NAME
   environment:
     RUN_DB_MIGRATION_ON_STARTUP: false
-    OPAL_FRONTEND_URL: https://opal-frontend.{{ .Values.global.environment }}.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl,classpath:db/migration/data/allEnvs
 
@@ -227,7 +228,7 @@ caps-report:
           alias: SERVICEBUS_INTERFACE_FILE_PREPROCESS_FINES_QUEUE_NAME
   environment:
     RUN_DB_MIGRATION_ON_STARTUP: false
-    OPAL_FRONTEND_URL: https://opal-frontend.{{ .Values.global.environment }}.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl,classpath:db/migration/data/allEnvs
 
@@ -290,7 +291,7 @@ natwest-transfer:
           alias: SERVICEBUS_INTERFACE_FILE_PREPROCESS_FINES_QUEUE_NAME
   environment:
     RUN_DB_MIGRATION_ON_STARTUP: false
-    OPAL_FRONTEND_URL: https://opal-frontend.{{ .Values.global.environment }}.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl,classpath:db/migration/data/allEnvs
 
@@ -353,7 +354,7 @@ allpay-file-transfer:
           alias: SERVICEBUS_INTERFACE_FILE_PREPROCESS_FINES_QUEUE_NAME
   environment:
     RUN_DB_MIGRATION_ON_STARTUP: false
-    OPAL_FRONTEND_URL: https://opal-frontend.{{ .Values.global.environment }}.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl,classpath:db/migration/data/allEnvs
 
@@ -416,7 +417,7 @@ barclaycard-transfer:
           alias: SERVICEBUS_INTERFACE_FILE_PREPROCESS_FINES_QUEUE_NAME
   environment:
     RUN_DB_MIGRATION_ON_STARTUP: false
-    OPAL_FRONTEND_URL: https://opal-frontend.{{ .Values.global.environment }}.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl,classpath:db/migration/data/allEnvs
 
@@ -479,7 +480,7 @@ bt-eckoh-transfer:
           alias: SERVICEBUS_INTERFACE_FILE_PREPROCESS_FINES_QUEUE_NAME
   environment:
     RUN_DB_MIGRATION_ON_STARTUP: false
-    OPAL_FRONTEND_URL: https://opal-frontend.{{ .Values.global.environment }}.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl,classpath:db/migration/data/allEnvs
 
@@ -542,7 +543,7 @@ dwp-transfer:
           alias: SERVICEBUS_INTERFACE_FILE_PREPROCESS_FINES_QUEUE_NAME
   environment:
     RUN_DB_MIGRATION_ON_STARTUP: false
-    OPAL_FRONTEND_URL: https://opal-frontend.{{ .Values.global.environment }}.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl,classpath:db/migration/data/allEnvs
 
@@ -605,7 +606,7 @@ jacobs-transfer:
           alias: SERVICEBUS_INTERFACE_FILE_PREPROCESS_FINES_QUEUE_NAME
   environment:
     RUN_DB_MIGRATION_ON_STARTUP: false
-    OPAL_FRONTEND_URL: https://opal-frontend.{{ .Values.global.environment }}.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl,classpath:db/migration/data/allEnvs
 
@@ -668,7 +669,7 @@ cder-transfer:
           alias: SERVICEBUS_INTERFACE_FILE_PREPROCESS_FINES_QUEUE_NAME
   environment:
     RUN_DB_MIGRATION_ON_STARTUP: false
-    OPAL_FRONTEND_URL: https://opal-frontend.{{ .Values.global.environment }}.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl,classpath:db/migration/data/allEnvs
 
@@ -731,7 +732,7 @@ marston-transfer:
           alias: SERVICEBUS_INTERFACE_FILE_PREPROCESS_FINES_QUEUE_NAME
   environment:
     RUN_DB_MIGRATION_ON_STARTUP: false
-    OPAL_FRONTEND_URL: https://opal-frontend.{{ .Values.global.environment }}.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl,classpath:db/migration/data/allEnvs
 

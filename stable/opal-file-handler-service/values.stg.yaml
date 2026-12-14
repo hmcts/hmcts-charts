@@ -71,7 +71,7 @@ java:
         - name: servicebus-vpfpo-acknowledgements-queue-name
           alias: SERVICEBUS_VPFPO_ACKNOWLEDGEMENTS_QUEUE_NAME
   environment:
-    OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
+    OPAL_USER_SERVICE_API_URL: 'https://opal-user-service{{ include `opal.envSuffix` . }}.staging.platform.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: true
     LAUNCH_DARKLY_ENABLED: false
     RELEASE_1C_BANKING_INTERFACES_ENABLED: true
@@ -89,6 +89,7 @@ java:
     SERVICEBUS_PROTOCOL: amqps
 
 functionalTest:
+  userServiceApiUrl: https://opal-user-service.staging.platform.hmcts.net
   finesDatabaseOptions: "?sslmode=require"
   blob:
     containerName: bteckoh-report
@@ -97,7 +98,7 @@ bt-eckoh-report:
   releaseNameOverride: opal-file-handler-service-stg-bt-eckoh-report
   image: https://hmcts.azurecr.io/hmcts/opal-file-handler-service:latest
   environment:
-    OPAL_FRONTEND_URL: https://opal-frontend-staging.staging.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}-staging.staging.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
 
@@ -105,7 +106,7 @@ caps-report:
   releaseNameOverride: opal-file-handler-service-stg-caps-report
   image: https://hmcts.azurecr.io/hmcts/opal-file-handler-service:latest
   environment:
-    OPAL_FRONTEND_URL: https://opal-frontend-staging.staging.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}-staging.staging.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
 
@@ -113,7 +114,7 @@ natwest-transfer:
   releaseNameOverride: opal-file-handler-service-stg-natwest-transfer
   image: https://hmcts.azurecr.io/hmcts/opal-file-handler-service:latest
   environment:
-    OPAL_FRONTEND_URL: https://opal-frontend-staging.staging.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}-staging.staging.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
 
@@ -121,7 +122,7 @@ allpay-file-transfer:
   releaseNameOverride: opal-file-handler-service-stg-allpay-file-transfer
   image: https://hmcts.azurecr.io/hmcts/opal-file-handler-service:latest
   environment:
-    OPAL_FRONTEND_URL: https://opal-frontend-staging.staging.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}-staging.staging.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
 
@@ -129,7 +130,7 @@ barclaycard-transfer:
   releaseNameOverride: opal-file-handler-service-stg-barclaycard-transfer
   image: https://hmcts.azurecr.io/hmcts/opal-file-handler-service:latest
   environment:
-    OPAL_FRONTEND_URL: https://opal-frontend-staging.staging.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}-staging.staging.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
 
@@ -137,7 +138,7 @@ bt-eckoh-transfer:
   releaseNameOverride: opal-file-handler-service-stg-bt-eckoh-transfer
   image: https://hmcts.azurecr.io/hmcts/opal-file-handler-service:latest
   environment:
-    OPAL_FRONTEND_URL: https://opal-frontend-staging.staging.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}-staging.staging.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
 
@@ -145,7 +146,7 @@ dwp-transfer:
   releaseNameOverride: opal-file-handler-service-stg-dwp-transfer
   image: https://hmcts.azurecr.io/hmcts/opal-file-handler-service:latest
   environment:
-    OPAL_FRONTEND_URL: https://opal-frontend-staging.staging.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}-staging.staging.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
 
@@ -153,7 +154,7 @@ jacobs-transfer:
   releaseNameOverride: opal-file-handler-service-stg-jacobs-transfer
   image: https://hmcts.azurecr.io/hmcts/opal-file-handler-service:latest
   environment:
-    OPAL_FRONTEND_URL: https://opal-frontend-staging.staging.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}-staging.staging.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
 
@@ -161,7 +162,7 @@ cder-transfer:
   releaseNameOverride: opal-file-handler-service-stg-cder-transfer
   image: https://hmcts.azurecr.io/hmcts/opal-file-handler-service:latest
   environment:
-    OPAL_FRONTEND_URL: https://opal-frontend-staging.staging.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}-staging.staging.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
 
@@ -169,6 +170,6 @@ marston-transfer:
   releaseNameOverride: opal-file-handler-service-stg-marston-transfer
   image: https://hmcts.azurecr.io/hmcts/opal-file-handler-service:latest
   environment:
-    OPAL_FRONTEND_URL: https://opal-frontend-staging.staging.apps.hmcts.net
+    OPAL_FRONTEND_URL: 'https://opal-frontend{{ include `opal.envSuffix` . }}-staging.staging.apps.hmcts.net'
     TESTING_SUPPORT_ENDPOINTS_ENABLED: false
     FLYWAY_LOCATIONS: classpath:db/migration/ddl, classpath:db/migration/data/allEnvs, classpath:db/migration/data/nle, classpath:db/migration/data/stg
