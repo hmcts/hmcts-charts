@@ -197,13 +197,20 @@ java:
     # and the retention below — without either they read unprovisioned rather than failing at the drain.
     NOTIFY_TEMPLATE_FORMS_FOR_COMPLETION_ADULT: '{{ if eq .Values.global.environment `prod` }}7080be45-b529-4af6-ae2a-8fc031cd6b13{{ else }}91a89945-bfa6-4423-86f5-be6f1c782aa5{{ end }}'
     NOTIFY_TEMPLATE_FORMS_FOR_COMPLETION_MINOR: '{{ if eq .Values.global.environment `prod` }}fc04e32e-792d-4077-951e-262a42bab68d{{ else }}a2500c11-b282-48c3-a196-9f5700d13c91{{ end }}'
-    # One Gazette template replaces the earlier adult, minor and mixed ones (four spreadsheet links and a password).
-    # The non-prod id is Steve's, created in the non-prod Notify service on 2026-12-05. Prod has its own Notify service
-    # and so its own id, created 2026-12-08 as a copy of the non-prod one. Never point either at an old template: they
-    # lack the new placeholders. Sending stays off in prod until flux sets GAZETTE_ENABLED.
+    # The four-sheet Gazette template replaced the earlier adult, minor and mixed ones (four spreadsheet links). Its
+    # non-prod id is Steve's, created in the non-prod Notify service on 2026-12-05. Prod has its own Notify service
+    # and so its own id, created 2026-12-08 as a copy of the non-prod one. Never point either variable at one of the
+    # earlier templates: they lack the placeholders. Sending stays off in prod until flux sets GAZETTE_ENABLED.
     # Keep new previews/sends disabled until the rollout checks in docs/GAZETTE-RECOVERY.md are complete.
     GAZETTE_ENABLED: "false"
-    NOTIFY_TEMPLATE_GAZETTE: '{{ if eq .Values.global.environment `prod` }}0d9e83bf-b128-43e7-a800-a7a18b42d3b4{{ else }}00596d55-0954-427d-ac95-d049166a1fab{{ end }}'
+    # NOTIFY_TEMPLATE_GAZETTE is the three-sheet template (Adult, Adult referred, Minor; placeholders case_count,
+    # adult_not_referred_spreadsheet, adult_referred_spreadsheet, minors_spreadsheet) that every new batch uses.
+    # Steve's gazette_notice_three_sheets, created on 2026-12-15 in the non-prod Notify service and in prod's own. Never
+    # point it at the four-sheet template: that lacks minors_spreadsheet, and Notify would refuse every new batch.
+    NOTIFY_TEMPLATE_GAZETTE: '{{ if eq .Values.global.environment `prod` }}dfaf7a34-4b5f-4ee4-b1f5-c2bbc354a690{{ else }}475e0aab-ac81-417a-9dde-2e05ee6a3034{{ end }}'
+    # The four-sheet template, read only to resend a batch sent with four sheets, as sent. Never delete it in Notify
+    # while such a batch's files are held (GAZETTE_FILE_RETENTION_DAYS after its send).
+    NOTIFY_TEMPLATE_GAZETTE_FOUR_SHEETS: '{{ if eq .Values.global.environment `prod` }}0d9e83bf-b128-43e7-a800-a7a18b42d3b4{{ else }}00596d55-0954-427d-ac95-d049166a1fab{{ end }}'
     # The Master emails (plans D3 and F1): one for each send from the referral queue, and the reminder, sent to a
     # Master rather than an applicant. Authored on the non-prod Notify service on 2026-11-02 and read back (wording:
     # docs/MASTER-EMAILS.md; drafts in admin's .business_context/notify-templates/). The sent template uses
