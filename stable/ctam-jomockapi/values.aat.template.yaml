@@ -1,0 +1,7 @@
+# Applied by the pipeline only to its temporary AAT copy on `master` (ctam-jomockapi-staging), which it tests and then
+# removes. No token here: the copy reads it from Key Vault ctam-aat through values.yaml (015 FR-005, research R-5).
+# Flux's long-lived AAT copy doesn't use this file; it keeps values.yaml's internal address (015 FR-008).
+java:
+  # Don't modify below here
+  image: ${IMAGE_NAME}
+  ingressHost: ${SERVICE_FQDN}

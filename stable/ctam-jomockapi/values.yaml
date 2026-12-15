@@ -1,0 +1,26 @@
+java:
+  applicationPort: 8080
+  image: 'hmctsprod.azurecr.io/ctam/jomockapi:latest'
+  # The long-lived copy's address; Flux's AAT copy is ctam-jomockapi-aat.service.core-compute-aat.internal (015 FR-008).
+  ingressHost: ctam-jomockapi-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal
+  # The service has no Actuator: all three probes use its own unauthenticated health check (constitution
+  # Principle II). The chart's defaults (/health/readiness, /health/liveness) don't exist here.
+  readinessPath: /api/v1/healthcheck
+  livenessPath: /api/v1/healthcheck
+  startupPath: /api/v1/healthcheck
+  # Bearer tokens come from Key Vault ctam-<global.environment> (ctam-aat in AAT; 015 FR-001, research R-1). The chart
+  # mounts the secret as the file /mnt/secrets/ctam/JO_SECURITY_BEARER_TOKENS, which application.yml's
+  # ${JO_SECURITY_BEARER_TOKENS:local-dev-token} placeholder reads through the import below. The pod's identity comes
+  # from the chart's defaults: service account `ctam`, labelled for workload identity, whose client id Flux sets
+  # (research R-3). Preview switches the vault off in values.preview.template.yaml (015 FR-006).
+  keyVaults:
+    ctam:
+      secrets:
+        - name: jomockapi-bearer-tokens
+          alias: JO_SECURITY_BEARER_TOKENS
+  environment:
+    # Deliberately NOT `optional:`: a copy without the mount refuses to start instead of falling back to
+    # local-dev-token (015 FR-002, FR-003, research R-2). Never set JO_SECURITY_BEARER_TOKENS here or in a Flux
+    # patch: an environment variable outranks the mounted file.
+    SPRING_CONFIG_IMPORT: "configtree:/mnt/secrets/ctam/"
+  # Nothing else is overridden, so a deployed copy serves exactly the shipped synthetic data (014 FR-013).

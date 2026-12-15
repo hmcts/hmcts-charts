@@ -1,0 +1,17 @@
+java:
+  # The pipeline deploys preview as environment `aat` with Key Vaults switched on, so without this preview would mount
+  # ctam-aat through an identity the preview cluster doesn't have. Preview reads no vault (015 Clarifications
+  # 2026-12-04, EC-009, research R-4).
+  disableKeyVaults: true
+  environment:
+    # The preview token, defined once in Jenkinsfile_CNP and substituted here by the pipeline (014 FR-012; kept by
+    # 015 Clarifications 2026-12-04). Keep the quotes: if the token is missing they render an empty string, so the
+    # service refuses to start. Unquoted, it would render as null, Helm would drop the variable, and the service would
+    # fall back to local-dev-token (014 EC-003).
+    JO_SECURITY_BEARER_TOKENS: "${TEST_BEARER_TOKEN}"
+    # Overrides values.yaml's mandatory import: preview mounts nothing, and its token comes from the variable above,
+    # which outranks an imported file anyway (015 research R-4).
+    SPRING_CONFIG_IMPORT: "optional:configtree:/mnt/secrets/ctam/"
+  # Don't modify below here
+  image: ${IMAGE_NAME}
+  ingressHost: ${SERVICE_FQDN}
