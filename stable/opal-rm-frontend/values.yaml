@@ -2,7 +2,7 @@ nodejs:
   enabled: true
   applicationPort: 5000
   aadIdentityName: opal
-  ingressHost: opal-rm-frontend.{{ .Values.global.environment }}.apps.hmcts.net
+  ingressHost: opal-rm-frontend{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.apps.hmcts.net
   image: "hmctsprod.azurecr.io/opal/rm-frontend:latest"
   keyVaults:
     opal:
@@ -19,9 +19,9 @@ nodejs:
   environment:
     ALLOW_CONFIG_MUTATIONS: true
     FEATURES_REDIS_ENABLED: true
-    OPAL_MAINTENANCE_SERVICE_API_URL: https://opal-maintenance-service-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal
-    OPAL_USER_SERVICE_API_URL: https://opal-user-service.staging.platform.hmcts.net
-    FRONTEND_HOSTNAME: https://opal-rm-frontend.{{ .Values.global.environment }}.apps.hmcts.net
+    OPAL_MAINTENANCE_SERVICE_API_URL: https://opal-maintenance-service{{ include `opal.envSuffix` . }}-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal
+    OPAL_USER_SERVICE_API_URL: https://opal-user-service{{ include `opal.envSuffix` . }}.staging.platform.hmcts.net
+    FRONTEND_HOSTNAME: https://opal-rm-frontend{{ include `opal.envSuffix` . }}.{{ .Values.global.environment }}.apps.hmcts.net
     DYNATRACE_ENABLED: false
     DYNATRACE_SCRIPT_URL: ''
     SESSION_SECURE_ENABLED: true
