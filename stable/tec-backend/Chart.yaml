@@ -2,7 +2,7 @@ apiVersion: v2
 name: tec-backend
 description: Backend for the Traffic Enforcement Centre
 type: application
-version: 0.1.13
+version: 0.1.14
 appVersion: 0.1.0
 annotations:
   hmcts.github.io/skip-publish: ccd,xui-webapp,ccd-case-document-am-api,xui-mo-webapp,am-org-role-mapping-service
