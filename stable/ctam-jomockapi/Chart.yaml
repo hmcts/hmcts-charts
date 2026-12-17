@@ -4,7 +4,7 @@ description: A Helm chart for the E-Links mock API (ctam-jomockapi)
 name: ctam-jomockapi
 home: https://github.com/hmcts/ctam-jomockapi
 # Raise this in every pull request that changes the chart: the HMCTS pipeline enforces it (014 research R-3).
-version: 0.0.5
+version: 0.0.6
 maintainers:
   - name: HMCTS ctam team
 dependencies:
