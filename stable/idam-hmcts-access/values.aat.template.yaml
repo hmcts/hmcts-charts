@@ -7,6 +7,8 @@ nodejs:
   devmemoryRequests: 512Mi
   devmemoryLimits: 1024Mi
   environment:
+    EMAIL_REMINDER_ENABLED: 'true'
+    OAUTH_CLIENT_SCOPES: 'profile authorize-code view-user create-invitation accept-invitation view-service-provider update-user maintain-identity-provider authenticate-federated-user manage-password-reset'
     CSP_ADDITIONAL_FORM_ACTION_ORIGINS: 'http://localhost:*,https://localhost:*,*.com'
     SSO_CALLBACK_BASE_URL: http://localhost:3100
     SSO_FUNCTIONAL_DISPLAY_NAME: Functional domain-routing test
