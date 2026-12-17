@@ -3,20 +3,16 @@ appVersion: '1.0'
 description: A Helm chart for cmc ccd domain
 name: cmc-ccd-domain
 home: https://github.com/hmcts/cmc-ccd-domain
-version: 0.0.5
+version: 0.0.6
 dependencies:
   - name: nodejs
-    version: 3.2.0
-    repository: 'oci://hmctspublic.azurecr.io/helm'
+    version: 3.3.1
+    repository: 'oci://hmctsprod.azurecr.io/helm'
   - name: ccd
-    version: 9.2.2
-    repository: 'oci://hmctspublic.azurecr.io/helm'
+    version: 9.3.3
+    repository: 'oci://hmctsprod.azurecr.io/helm'
     condition: ccd.enabled
   - name: xui-webapp
-    version: 1.0.40
-    repository: 'oci://hmctspublic.azurecr.io/helm'
+    version: 1.0.55
+    repository: 'oci://hmctsprod.azurecr.io/helm'
     condition: xui-webapp.enabled
-  - name: idam-pr
-    version: 2.3.1
-    repository: 'oci://hmctspublic.azurecr.io/helm'
-    condition: idam-pr.enabled

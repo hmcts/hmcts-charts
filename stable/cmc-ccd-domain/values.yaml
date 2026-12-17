@@ -7,9 +7,8 @@ nodejs:
 
 ccd:
   enabled: false
-
-idam-pr:
-  enabled: false
+  ccd-user-profile-importer:
+    image: hmctsprod.azurecr.io/ccd/user-profile-importer:latest
 
 xui-webapp:
   enabled: false

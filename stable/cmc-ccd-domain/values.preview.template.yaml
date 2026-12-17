@@ -9,23 +9,12 @@ nodejs:
   autoscaling:
     enabled: false
 
-idam-pr:
-  releaseNameOverride: ${SERVICE_NAME}-idam-pr
-  enabled: true
-  redirect_uris:
-    XUI:
-      - https://xui-${SERVICE_FQDN}/oauth2/callback
-    CCD:
-      - https://case-management-web-${SERVICE_FQDN}/oauth2redirect
-    CCD Admin:
-      - https://admin-web-${SERVICE_FQDN}/oauth2redirect
-
 xui-webapp:
   enabled: true
   nodejs:
     imagePullPolicy: Always
     releaseNameOverride: ${SERVICE_NAME}-xui-webapp
-    image: hmctspublic.azurecr.io/xui/webapp:latest
+    image: hmctsprod.azurecr.io/xui/webapp:latest
     ingressHost: xui-${SERVICE_FQDN}
     environment:
       NODE_TLS_REJECT_UNAUTHORIZED: 0
@@ -126,15 +115,13 @@ ccd:
 
   ccd-admin-web:
     nodejs:
-      image: hmctspublic.azurecr.io/ccd/admin-web:latest
+      image: hmctsprod.azurecr.io/ccd/admin-web:latest
       ingressHost: admin-web-${SERVICE_FQDN}
       keyVaults:
       environment:
         USER_PROFILE_DB_HOST: ${SERVICE_NAME}-postgresql
         IDAM_ADMIN_WEB_SERVICE_KEY: ${ADMIN_S2S_KEY}
         IDAM_OAUTH2_AW_CLIENT_SECRET: ${ADMIN_WEB_IDAM_SECRET}
-    idam-pr:
-      enabled: true
 
   ccd-case-management-web:
     nodejs:
@@ -147,8 +134,6 @@ ccd:
         APPINSIGHTS_ENABLED: false
       ingressHost: case-management-web-${SERVICE_FQDN}
       ingressIP: ${INGRESS_IP}
-    idam-pr:
-      enabled: true
 
   ccd-api-gateway-web:
     nodejs:
@@ -189,7 +174,6 @@ ccd:
   elasticsearch:
     nameOverride: ${SERVICE_NAME}-es
     clusterName: "es"
-    imageTag: "7.17.1"
     replicas: 1
     initResources:
       limits:
@@ -225,8 +209,6 @@ ccd:
       requests:
         cpu: 1000m
         memory: 1024Mi
-    image: hmctspublic.azurecr.io/ccd/logstash
-    imageTag: "latest"
     logstashJavaOpts: -Xmx1g -Xms512M
     extraEnvs:
       - name: DATA_STORE_URL
