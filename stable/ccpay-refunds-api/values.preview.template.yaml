@@ -204,6 +204,12 @@ payment-api:
             alias: pci-pal.antenna.financial.remedy.flow.id
           - name: spring-mail-password
             alias: spring.mail.password
+          - name: liberata-api-realtime-user
+            alias: LIBERATA_API_REALTIME_ACCOUNT_USERNAME
+          - name: liberata-api-realtime-password
+            alias: LIBERATA_API_REALTIME_ACCOUNT_PASSWORD
+          - name: pba-iac-missing-surname-email-to
+            alias: pba.iac.missing.surname.email.to
 
 ccpay-notifications-service:
   enabled: true
