@@ -1,6 +1,10 @@
 nodejs:
   applicationPort: 8080
   aadIdentityName: snl
+  memoryRequests: 512Mi
+  memoryLimits: 1Gi
+  devmemoryRequests: 512Mi
+  devmemoryLimits: 1Gi
   ingressHost: snl-ui.{{ .Values.global.environment }}.platform.hmcts.net
   image: 'hmctsprod.azurecr.io/snl/ui:latest'
   keyVaults:
@@ -10,6 +14,7 @@ nodejs:
         - session-secret
         - cft-idam-client-secret
   environment:
+    NODE_OPTIONS: '--max-old-space-size=640'
     APPINSIGHTS_ENABLED: 'true'
     JSON_PRINT: 'true'
     LOG_LEVEL: info

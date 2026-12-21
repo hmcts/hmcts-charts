@@ -1,6 +1,4 @@
 nodejs:
-  devmemoryRequests: 512Mi
-  devmemoryLimits: 1Gi
   keyVaults:
     snl:
       disabled: true
@@ -15,7 +13,6 @@ nodejs:
   image: ${IMAGE_NAME}
   ingressHost: ${SERVICE_FQDN}
   environment:
-    NODE_OPTIONS: '--max-old-space-size=640'
     IDAM_ISSUER_URL: https://hmcts-access.aat.platform.hmcts.net/o
     IDAM_BASE_URL: https://${SERVICE_FQDN}
     SNL_BACKEND_URL: https://snl-backend.aat.platform.hmcts.net/
