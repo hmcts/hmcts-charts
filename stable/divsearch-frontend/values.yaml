@@ -1,0 +1,21 @@
+nodejs:
+  applicationPort: 3100
+  ingressHost: divsearch-frontend.{{ .Values.global.environment }}.platform.hmcts.net
+  image: 'hmctsprod.azurecr.io/divsearch/frontend:latest'
+  keyVaults:
+    divsearch:
+      secrets:
+        - name: app-insights-connection-string
+        - name: frontend-redis-url
+        - name: frontend-redis-password
+        - name: frontend-idam-client-secret
+        - name: frontend-s2s-secret
+  environment:
+    DIVSEARCH_LOCAL_DEVELOPMENT: 'false'
+    DIVSEARCH_PUBLIC_URL: 'https://divsearch-frontend.{{ .Values.global.environment }}.platform.hmcts.net'
+    DIVSEARCH_IDAM_ISSUER: '{{ if has .Values.global.environment (list `aat` `preview`) }}https://hmcts-access.aat.platform.hmcts.net/o{{ else }}https://idam-api.{{ if ne .Values.global.environment `prod` }}{{ .Values.global.environment }}.{{ end }}platform.hmcts.net/o{{ end }}'
+    DIVSEARCH_IDAM_BROWSER_BASE_URL: '{{ if has .Values.global.environment (list `aat` `preview`) }}https://hmcts-access.aat.platform.hmcts.net{{ else }}https://idam-web-public.{{ .Values.global.environment }}.platform.hmcts.net{{ end }}'
+    DIVSEARCH_IDAM_CLIENT_ID: divsearch-frontend
+    DIVSEARCH_CASE_API_URL: 'http://divsearch-case-api-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal'
+    DIVSEARCH_S2S_URL: 'http://rpe-service-auth-provider-{{ .Values.global.environment }}.service.core-compute-{{ .Values.global.environment }}.internal'
+    DIVSEARCH_S2S_MICROSERVICE: divsearch_frontend

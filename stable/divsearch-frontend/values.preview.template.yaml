@@ -1,0 +1,6 @@
+nodejs:
+  # Don't modify below here
+  image: ${IMAGE_NAME}
+  ingressHost: ${SERVICE_FQDN}
+  environment:
+    DIVSEARCH_PUBLIC_URL: https://${SERVICE_FQDN}

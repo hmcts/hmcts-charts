@@ -1,0 +1,10 @@
+apiVersion: v2
+appVersion: '1.0'
+description: DA Search citizen frontend
+name: divsearch-frontend
+home: https://github.com/hmcts/divsearch-frontend
+version: 0.0.4
+dependencies:
+  - name: nodejs
+    version: 3.3.2
+    repository: 'oci://hmctsprod.azurecr.io/helm'
