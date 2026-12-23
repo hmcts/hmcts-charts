@@ -1,0 +1,16 @@
+java:
+  image: ${IMAGE_NAME}
+  ingressHost: ${SERVICE_FQDN}
+  environment:
+    CHANGE_ID: "${CHANGE_ID}"
+    DIVSEARCH_CASE_TYPE_SUFFIX: "${CHANGE_ID}"
+    DIVSEARCH_CALLBACK_URL: "https://${SERVICE_FQDN}"
+
+ccd-def-cleanup:
+  enabled: true
+  change_id: "${CHANGE_ID}"
+  case_type_ids:
+    - DIV_SEARCH
+  api:
+    ccdDefStore: 'http://ccd-definition-store-api-{{ .Values.global.environment | default "aat" }}.service.core-compute-{{ .Values.global.environment | default "aat" }}.internal'
+    ccdDataStore: 'http://ccd-data-store-api-{{ .Values.global.environment | default "aat" }}.service.core-compute-{{ .Values.global.environment | default "aat" }}.internal'

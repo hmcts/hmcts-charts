@@ -1,0 +1,14 @@
+apiVersion: v2
+name: divsearch-case-api
+description: DA Search callbacks and case definition for centralised CCD
+type: application
+version: 0.1.8
+appVersion: "0.1.0"
+dependencies:
+  - name: java
+    version: 6.1.2
+    repository: oci://hmctsprod.azurecr.io/helm
+  - name: ccd-def-cleanup
+    version: 9.0.5
+    repository: oci://hmctsprod.azurecr.io/helm
+    condition: ccd-def-cleanup.enabled

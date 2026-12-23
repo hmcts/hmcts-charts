@@ -1,0 +1,2 @@
+DA Search Case API listens on port {{ .Values.java.applicationPort }}.
+Use /health/liveness and /health/readiness to check the application.
