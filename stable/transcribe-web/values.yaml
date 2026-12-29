@@ -33,6 +33,23 @@ nodejs:
     # DIAAT-366: Dictation is hidden in prod until it is ready for users; on
     # everywhere else. Read at runtime (start.js, proxy.ts).
     NEXT_PUBLIC_DICTATION_ENABLED: '{{ ne .Values.global.environment `prod` }}'
+    # D21: the single support contact shown on Help and the home page. An email
+    # address, or an https:// link such as a Halo route marked with the
+    # jurisdiction. Left unset on purpose: the service owner chooses it and
+    # confirms it is monitored. Unset, the app uses its default address.
+    # Read at runtime (start.js).
+    # NEXT_PUBLIC_SUPPORT_CONTACT: ''
+    # D17: which privacy notice /privacy shows. Unset: today's (legacy) text.
+    # "preview": the new structure, marked as a draft, for reviewers.
+    # "published": the new structure as final, but only once the data protection
+    # officer's text has replaced every placeholder (otherwise it stays a draft).
+    # Left unset on purpose; whoever owns this chart sets it per environment.
+    # Read at runtime.
+    # PRIVACY_NOTICE: ''
+    # D16: the accessibility statement. Unset: the page is not found and not
+    # linked. "preview": the draft is readable. "published": live. Left unset
+    # until the accessibility lead approves it. Read at runtime.
+    # ACCESSIBILITY_STATEMENT: ''
     # cloud_RoleName in App Insights; unset, it is "unknown_service:node".
     OTEL_SERVICE_NAME: transcribe-web
 
