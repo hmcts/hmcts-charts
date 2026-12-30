@@ -1,0 +1,16 @@
+{{- if .Values.previewSigningKey.enabled }}
+{{- $name := printf "%s-app-jwt-signing-key" .Release.Name }}
+{{- $existing := lookup "v1" "Secret" .Release.Namespace $name }}
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ $name }}
+  labels:
+    app.kubernetes.io/name: {{ $name }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+type: Opaque
+data:
+  {{- /* Kept across upgrades: tokens and tickets signed before an upgrade stay good. */}}
+  key: {{ if $existing }}{{ index $existing.data "key" }}{{ else }}{{ randAlphaNum 64 | b64enc }}{{ end }}
+{{- end }}

@@ -15,9 +15,9 @@ python:
     # with none is a fixed preview user, given every role (domain/auth/token_auth.py,
     # domain/auth/sessions.py). Refused at startup unless ENVIRONMENT=preview.
     AUTH_PREVIEW_USER_ENABLED: 'true'
-    # No APP_JWT_SIGNING_KEY: a preview signs the BenchNotes access token (DIAAT-373) with a key
-    # the API makes for itself at startup (domain/auth/app_token.py), so there is nothing to
-    # commit or to guess. It runs one pod; its tokens end with it and the web signs in again.
+    # APP_JWT_SIGNING_KEY comes from the release's own Secret (python.secrets below,
+    # templates/preview-signing-key.yaml), generated in the cluster: nothing to commit or to guess, and
+    # the translation service checks the API's tickets with the same key.
     # The preview user holds every role (no AUTH_PREVIEW_USER_ROLES) and nothing gates access
     # on an Entra role (no AUTH_ACCESS_ROLES: the values.yaml default is none).
     APP_URL: https://transcribe-web-pr-${CHANGE_ID}.preview.platform.hmcts.net
@@ -32,6 +32,10 @@ python:
     AZURE_SPEECH_ENDPOINT: http://{{ .Release.Name }}-speech-stub:5100
     AZURE_SPEECH_KEY: speech-stub
     RUN_WORKERS: 'true'
+  secrets:
+    APP_JWT_SIGNING_KEY:
+      secretRef: '{{ .Release.Name }}-app-jwt-signing-key'
+      key: key
   # Throwaway in-cluster Postgres per PR.
   postgresql:
     enabled: true
@@ -39,6 +43,25 @@ python:
       username: transcribe
       password: transcribe
       database: transcribe
+
+# Live translation on the scripted exchange: a preview has no Speech.
+translation:
+  enabled: true
+  image: ${IMAGE_NAME}
+  useWorkloadIdentity: false
+  disableKeyVaults: true
+  secrets:
+    APP_JWT_SIGNING_KEY:
+      secretRef: '{{ .Release.Name }}-app-jwt-signing-key'
+      key: key
+  environment:
+    ENVIRONMENT: preview
+    TRANSLATION_BACKEND: simulated
+    DATABASE_CONNECTION_STRING: postgresql://transcribe:transcribe@{{ .Release.Name }}-postgresql:5432/transcribe
+    AZURE_STORAGE_ACCOUNT_NAME: preview-azurite
+
+previewSigningKey:
+  enabled: true
 
 azurite:
   enabled: true

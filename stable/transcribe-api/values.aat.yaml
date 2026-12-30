@@ -11,3 +11,7 @@ python:
 # (staging, preview) must not start a second copy against the same storage.
 worker:
   enabled: false
+
+translation:
+  enabled: true
+  image: https://hmcts.azurecr.io/hmcts/transcribe-api:latest

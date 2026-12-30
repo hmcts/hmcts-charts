@@ -116,3 +116,53 @@ worker:
   startupPath: ''
   postgresql:
     enabled: false
+
+# The live translation service (transcribe_api/translation, DIAAT-575): GET /health and the WebSocket
+# /translation/ws, reached in-cluster only (transcribe-web's Caddy proxies /translation/* to it), so no ingress.
+# Same image, Key Vault secrets (it checks tickets with app-jwt-signing-key and reaches Speech with
+# azure-speech-endpoint), environment and workload identity as the API. Off by default: AAT and prod share one
+# Flux HelmRelease, which must set translation.image (with its image policy marker) before this workload can pull,
+# so Flux turns it on there (cnp-flux-config). The Jenkins staging and preview releases turn it on themselves.
+translation:
+  enabled: false
+  image: *image
+  args:
+    - '-m'
+    - uvicorn
+    - transcribe_api.translation.app:create_app
+    - '--factory'
+    - '--host'
+    - 0.0.0.0
+    - '--port'
+    - '8000'
+    - '--no-access-log'
+  environment:
+    <<: *environment
+    RUN_WORKERS: 'false'
+    RUN_MIGRATIONS: 'false'
+    OTEL_SERVICE_NAME: transcribe-api-translation
+    TRANSLATION_BACKEND: azure
+    # Required by the settings model, unused by this service.
+    APP_URL: ''
+    AZURE_AD_CLIENT_ID: ''
+  keyVaults: *keyVaults
+  # One: a ticket's single use is remembered in process memory (domain/auth/translation_ticket.py).
+  replicas: 1
+  autoscaling:
+    enabled: false
+  pdb:
+    enabled: false
+  readinessPath: /health
+  livenessPath: /health
+  startupPath: /health
+  memoryRequests: '256Mi'
+  memoryLimits: '1024Mi'
+  cpuRequests: '100m'
+  cpuLimits: '1000m'
+  postgresql:
+    enabled: false
+
+# PR previews only (templates/preview-signing-key.yaml): one APP_JWT_SIGNING_KEY for the release, so the
+# translation service can check the tickets the API signs. Generated in the cluster, never committed.
+previewSigningKey:
+  enabled: false
