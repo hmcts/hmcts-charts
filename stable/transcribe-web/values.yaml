@@ -18,6 +18,9 @@ nodejs:
     # This app's own origin, so browser API calls stay same-origin. Written to
     # public/env-config.js at start by start.js.
     NEXT_PUBLIC_API_URL: https://benchnotes.{{ .Values.global.environment }}.platform.hmcts.net
+    # Where Caddy sends the live translation WebSocket (/translation/*): the
+    # API release's translation Service in this namespace.
+    TRANSLATION_INTERNAL_URL: http://transcribe-api-translation
     # The Speech account is private; Caddy proxies the Speech SDK's traffic to it.
     AZURE_SPEECH_ENDPOINT: https://transcribe-speech-{{ .Values.global.environment }}.cognitiveservices.azure.com
     # Login redirect URI is ${APP_URL}/auth/callback.

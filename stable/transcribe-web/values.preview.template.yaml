@@ -13,6 +13,10 @@ nodejs:
     # Speech account.
     AZURE_SPEECH_ENDPOINT: http://localhost:3001
     APP_URL: https://transcribe-web-pr-${CHANGE_ID}.preview.platform.hmcts.net
+    # The preview's api runs no translation service, so Caddy's translation
+    # proxy target is Next.js, which answers 404: the page says translation is
+    # unavailable.
+    TRANSLATION_INTERNAL_URL: http://localhost:3001
     # Per-PR hostnames cannot be Entra redirect URIs, so login is off ...
     AUTH_ENABLED: 'false'
     # ... and a browser with no session is signed in as the api's preview user, with
